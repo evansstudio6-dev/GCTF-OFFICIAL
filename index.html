@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCTF Official Hub | 2nd Anniversary Edition</title>
+    <link rel="icon" type="image/png" href="/logo_main.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&family=Orbitron:wght@400;700;900&display=swap');
+        
+        :root {
+            --accent-red: #ff0000;
+            --metallic-silver: #c0c0c0;
+            --deep-black: #000000;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--metallic-silver);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-toku { font-family: 'Orbitron', sans-serif; }
+
+        /* Effects */
+        .bg-main { background: radial-gradient(circle at 50% -20%, #220000 0%, #000 70%); }
+        .neon-red { text-shadow: 0 0 15px rgba(255, 0, 0, 0.7); }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover { border-color: var(--accent-red); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255,0,0,0.1); }
+        
+        .btn-download {
+            background: linear-gradient(90deg, #660000 0%, #ff0000 100%);
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+        }
+
+        .badge-designer {
+            background: linear-gradient(45deg, #ffd700, #b8860b);
+            color: black;
+            font-weight: 900;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        .scanline {
+            width: 100%; height: 2px; background: rgba(255, 0, 0, 0.05);
+            position: fixed; z-index: 9999; pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline { 0% { top: -10%; } 100% { top: 110%; } }
+    </style>
+</head>
+<body class="bg-main">
+    <div class="scanline"></div>
+
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-xl border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="/logo_main.png" alt="GCTF" class="h-10 w-auto">
+                <span class="font-toku font-bold text-xs tracking-[0.3em] uppercase italic">Evan's <span class="text-red-600">Studio</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[9px] font-bold uppercase tracking-[0.2em]">
+                <a href="#features" class="hover:text-red-600 transition-all">Sistem</a>
+                <a href="#admin" class="hover:text-red-600 transition-all">Tim Admin</a>
+                <a href="#faq" class="hover:text-red-600 transition-all">FAQ</a>
+                <a href="#privacy" class="hover:text-red-600 transition-all">Privasi</a>
+                <a href="#download" class="bg-red-600 text-white px-5 py-1.5 rounded-full transition-all hover:scale-105">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-48 pb-32 px-6 flex flex-col items-center text-center overflow-hidden">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-red-600/10 blur-[120px] -z-10"></div>
+        <img src="/logo_main.png" alt="GCTF Logo" class="h-56 md:h-80 mb-10 animate-float drop-shadow-[0_0_50px_rgba(255,255,255,0.15)]">
+        <h1 class="font-toku text-4xl md:text-7xl font-black italic mb-6 leading-tight tracking-tighter">
+            <span class="text-white">UNLEASH THE</span> <br>
+            <span class="text-red-600 neon-red italic">TOKUFANS POWER</span>
+        </h1>
+        <p class="max-w-2xl text-gray-500 text-sm md:text-lg mb-12 font-light leading-relaxed uppercase tracking-[0.2em]">
+            Official Platform Group Cerita Tokufans <br> <span class="text-white/50 text-xs">Anniversary 2nd Special Release</span>
+        </p>
+        <a href="#download" class="btn-download px-14 py-5 rounded-full font-black text-white italic tracking-widest uppercase flex items-center gap-4 transition-all hover:scale-110 shadow-2xl">
+            <i class="fab fa-android text-2xl"></i> Mulai Instalasi
+        </a>
+    </header>
+
+    <section id="features" class="max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+        <div class="mb-16 border-l-4 border-red-600 pl-6">
+            <h2 class="font-toku text-3xl font-bold italic uppercase text-white">Sistem Aplikasi</h2>
+            <p class="text-gray-500 text-xs font-bold tracking-widest uppercase">Engineered by Evan's Studio</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-8 md:col-span-2 relative overflow-hidden group">
+                <i class="fas fa-history text-4xl text-red-600 mb-6 transition-all group-hover:rotate-12"></i>
+                <h3 class="font-toku text-2xl font-bold mb-4 italic">TEMPORARY STORY SYSTEM</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Seluruh unggahan teks dan gambar anggota akan otomatis dihapus permanen dalam 24 jam. Admin & Owner mendapatkan prioritas tampilan selama 5 hari sebelum sistem pembersihan otomatis bekerja.</p>
+                <div class="absolute -bottom-4 -right-4 text-white/5 text-9xl font-black italic">24H</div>
+            </div>
+            <div class="glass-card p-8 group">
+                <i class="fas fa-gamepad text-4xl text-blue-600 mb-6 group-hover:-translate-y-2 transition-all"></i>
+                <h3 class="font-toku text-xl font-bold mb-4 italic text-white text-glow-blue">TOKU QUIZ ENGINE</h3>
+                <p class="text-gray-400 text-xs leading-relaxed font-light">Tebak karakter dari Ultraman, Kamen Rider, hingga Project R.E.D. Sistem scoring terintegrasi langsung ke profil pengguna.</p>
+            </div>
+            <div class="glass-card p-8">
+                <i class="fas fa-user-secret text-4xl text-purple-600 mb-6"></i>
+                <h3 class="font-toku text-xl font-bold mb-4 italic text-white">DEV ACCESS HUB</h3>
+                <p class="text-gray-400 text-xs leading-relaxed font-light">Fitur rahasia bagi Creator (Evan) untuk mengakses seluruh sistem tanpa batasan role, memastikan moderasi berjalan 100%.</p>
+            </div>
+            <div class="glass-card p-8 md:col-span-2">
+                <i class="fas fa-bullhorn text-4xl text-yellow-600 mb-6"></i>
+                <h3 class="font-toku text-xl font-bold mb-4 italic text-red-600 uppercase">Multi-Announcement Channel</h3>
+                <div class="grid grid-cols-2 gap-4 mt-6 text-[10px]">
+                    <div class="border-l border-white/10 pl-4">
+                        <p class="text-white font-bold uppercase mb-1">Admin official</p>
+                        <p class="text-gray-600">Berita grup internal, otomatis terhapus dalam 30 hari.</p>
+                    </div>
+                    <div class="border-l border-white/10 pl-4">
+                        <p class="text-white font-bold uppercase mb-1">Toku Update</p>
+                        <p class="text-gray-600">Info serial terbaru langsung dari Creator studio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin" class="max-w-7xl mx-auto px-6 py-24 bg-white/5 rounded-[50px] border border-white/5">
+        <div class="text-center mb-16">
+            <h2 class="font-toku text-3xl font-black italic uppercase italic mb-4">Elite Commander</h2>
+            <p class="text-gray-600 text-[10px] uppercase tracking-[0.5em] font-bold">Struktur Kepemimpinan GCTF</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <div class="glass-card p-8 flex items-center gap-6 border-l-4 border-red-600">
+                <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center text-2xl text-white shadow-[0_0_20px_rgba(255,0,0,0.4)]"><i class="fas fa-crown"></i></div>
+                <div><p class="text-white font-black italic text-xl uppercase">Danztdm</p><p class="text-[9px] text-gray-500 uppercase font-bold tracking-widest">The Ultimate Owner</p></div>
+            </div>
+            <div class="glass-card p-8 flex items-center gap-6 border-l-4 border-blue-600">
+                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl text-white shadow-[0_0_20px_rgba(0,0,255,0.4)]"><i class="fas fa-terminal"></i></div>
+                <div><p class="text-white font-black italic text-xl uppercase">Evan's Studio</p><p class="text-[9px] text-gray-500 uppercase font-bold tracking-widest">System Developer</p></div>
+            </div>
+            <div class="glass-card p-8 flex items-center gap-6 border-l-4 border-yellow-500 relative overflow-hidden">
+                <div class="w-16 h-16 bg-yellow-500 rounded-2xl flex items-center justify-center text-2xl text-black shadow-[0_0_20px_rgba(255,215,0,0.4)]"><i class="fas fa-paint-brush"></i></div>
+                <div>
+                    <p class="text-white font-black italic text-xl uppercase">Bangyud18_Present</p>
+                    <span class="badge-designer px-3 py-1 rounded text-[9px] uppercase italic tracking-tighter">Admin Desainer & Video Editor</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Faive</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Fani</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Imam</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Dkizz</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Duke Cage</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter italic">Spongebob 🧽</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Shinjau Kai</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+            <div class="glass-card p-6 text-center group">
+                <p class="text-white font-bold text-sm uppercase italic mb-1 group-hover:text-red-600 transition-all tracking-tighter">Primitif Dragon</p>
+                <p class="text-[9px] text-gray-600 uppercase font-bold tracking-widest">Tactical Admin</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto px-6 py-24">
+        <h2 class="font-toku text-2xl font-bold mb-12 italic text-center text-white neon-red">FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="space-y-4">
+            <details class="glass-card p-6 group cursor-pointer transition-all">
+                <summary class="font-bold text-sm text-white uppercase italic list-none flex justify-between items-center">Apa itu GCTF Hub? <i class="fas fa-chevron-down text-[10px] group-open:rotate-180 transition-all"></i></summary>
+                <p class="text-gray-500 text-xs mt-6 leading-relaxed font-light italic">Sebuah aplikasi dedicated buatan Evan's Studio untuk memfasilitasi kebutuhan komunikasi, sharing informasi, dan hiburan bagi seluruh anggota Group Cerita Tokufans.</p>
+            </details>
+            <details class="glass-card p-6 group cursor-pointer transition-all">
+                <summary class="font-bold text-sm text-white uppercase italic list-none flex justify-between items-center">Bagaimana sistem login-nya? <i class="fas fa-chevron-down text-[10px] group-open:rotate-180 transition-all"></i></summary>
+                <p class="text-gray-500 text-xs mt-6 leading-relaxed font-light italic">Sistem kami menggunakan Database Auth kustom. Anda cukup menggunakan Username dan Password yang telah didaftarkan untuk masuk ke dalam ekosistem GCTF.</p>
+            </details>
+            <details class="glass-card p-6 group cursor-pointer transition-all">
+                <summary class="font-bold text-sm text-white uppercase italic list-none flex justify-between items-center">Apakah game Toku Quiz gratis? <i class="fas fa-chevron-down text-[10px] group-open:rotate-180 transition-all"></i></summary>
+                <p class="text-gray-500 text-xs mt-6 leading-relaxed font-light italic">Ya, 100% gratis. Seluruh karakter dari seri populer hingga Project R.E.D bisa Anda mainkan untuk menguji pengetahuan Tokusatsu Anda.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="privacy" class="max-w-5xl mx-auto px-6 py-24 border-y border-white/5">
+        <div class="glass-card p-10 md:p-16 rounded-[50px]">
+            <h2 class="font-toku text-3xl font-black italic text-white mb-8 uppercase"><i class="fas fa-user-shield text-red-600 mr-4"></i> Kebijakan Privasi</h2>
+            <div class="grid md:grid-cols-2 gap-10 text-[11px] text-gray-500 leading-[2] font-light tracking-wide uppercase">
+                <div class="space-y-6">
+                    <p><strong class="text-white">01. DATA PENGGUNA:</strong> Evan's Studio hanya mengumpulkan data minimal berupa Username dan Password terenkripsi untuk akses aplikasi. Kami tidak menjual data Anda kepada pihak manapun.</p>
+                    <p><strong class="text-white">02. PENGHAPUSAN OTOMATIS:</strong> Sistem kami dirancang untuk menghapus media story dalam 24 jam. Ini adalah standar keamanan kami untuk mencegah kebocoran data di masa depan.</p>
+                </div>
+                <div class="space-y-6">
+                    <p><strong class="text-white">03. HAK AKSES DEVELOPER:</strong> Developer (Evan) memiliki hak akses penuh untuk melakukan pemeliharaan database dan moderasi demi kenyamanan bersama di dalam grup GCTF.</p>
+                    <p><strong class="text-white">04. KEAMANAN APK:</strong> APK yang didistribusikan melalui situs ini telah melalui proses scanning internal dan dijamin bebas dari malware atau skrip berbahaya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="max-w-4xl mx-auto px-6 py-32 text-center">
+        <div class="glass-card p-12 md:p-24 rounded-[60px] relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-red-600/20 blur-[100px]"></div>
+            <h2 class="font-toku text-4xl md:text-6xl font-black italic text-white mb-6 uppercase">SIAP BERAKSI?</h2>
+            <p class="text-gray-500 text-xs md:text-sm mb-12 max-w-sm mx-auto uppercase tracking-[0.3em] font-bold italic leading-loose">
+                Bergabunglah dengan ratusan Tokufans lainnya dalam ekosistem digital paling canggih saat ini.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <a href="/gctf.apk" download class="btn-download px-16 py-6 rounded-3xl flex items-center justify-center gap-6 transition-all hover:scale-105 active:scale-95 group">
+                    <i class="fab fa-android text-4xl group-hover:rotate-12 transition-all"></i>
+                    <div class="text-left leading-none uppercase italic">
+                        <p class="text-[10px] font-bold opacity-60 mb-2 tracking-tighter">Final Stable Release v1.0</p>
+                        <p class="text-2xl font-black italic">UNDUH SEKARANG</p>
+                    </div>
+                </a>
+            </div>
+            <p class="mt-10 text-[9px] text-gray-700 font-bold uppercase tracking-[0.5em]">Optimized for mobile • No Ads • Pro Access</p>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-center md:text-left">
+                <p class="font-toku text-2xl font-black text-white italic mb-2 uppercase tracking-tighter">Evan's Studio</p>
+                <p class="text-[9px] text-gray-600 uppercase tracking-[0.6em] font-black italic">Tokusatsu Community Master Developer</p>
+            </div>
+            <img src="/logo_main.png" class="h-10 opacity-30 hover:opacity-100 transition-all grayscale hover:grayscale-0">
+            <div class="text-right">
+                <p class="text-[10px] text-gray-700 font-bold uppercase tracking-widest">Copyright &copy; 2026 GCTF Hub.</p>
+                <p class="text-[9px] text-red-900 font-black italic uppercase mt-1">#2YearsAnniversaryUnited</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
